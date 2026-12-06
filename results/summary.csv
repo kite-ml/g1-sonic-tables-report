@@ -139,6 +139,13 @@ M30,final,default,mujoco,rect_p2,50,36,24-50,12,42,16
 M30,final,default,mujoco,round_h,50,62,48-74,22,68,18
 M30,final,default,mujoco,round_p1,50,82,69-90,30,84,12
 M30,final,default,mujoco,round_p2,50,38,26-52,4,46,26
+MF30,final,default,isaac,all,300,60,54-65,21,65,18
+MF30,final,default,isaac,rect_h,50,54,40-67,12,64,24
+MF30,final,default,isaac,rect_p1,50,86,74-93,32,88,8
+MF30,final,default,isaac,rect_p2,50,36,24-50,2,44,14
+MF30,final,default,isaac,round_h,50,56,42-69,20,66,24
+MF30,final,default,isaac,round_p1,50,88,76-94,46,88,4
+MF30,final,default,isaac,round_p2,50,40,28-54,16,42,34
 MF30,final,default,mujoco,all,300,63,57-68,20,68,19
 MF30,final,default,mujoco,rect_h,50,68,54-79,18,68,18
 MF30,final,default,mujoco,rect_p1,50,90,79-96,32,92,2
