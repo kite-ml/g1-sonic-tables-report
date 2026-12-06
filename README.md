@@ -10,6 +10,7 @@ December 2026. Simulation only: none of these policies has been run on the real 
   - On the photo-1 layout of the rectangular desk it placed 94% in both simulators.
   - With the apple farther away (photo 2) it placed 46–74%, and at random held-out positions 50–64%.
 - None of these changes improved on A: more visual and height variation at the same data size, about six times more data, longer training, or extra far-apple data.
+- Among the top three (A, E30, MF30), A leads on the photo layouts, most clearly with the far apple in MuJoCo (60% against 43% and 37%). At held-out random layouts E30 and MF30 place 3–9 points more than A, which is not significant.
 - Most failures happen before the grasp. 76% of A's failures in MuJoCo and 83% in Isaac Sim are an apple knocked away or not gripped.
 - Once the apple is placed, it ends a median 4.3 cm from the plate centre. Only 22% of episodes end within 3.27 cm of the centre (the strict rule).
 - Running A with inference timing close to the robot's (170 ms latency, a request every 7 steps) did not change the results.
@@ -162,6 +163,75 @@ Paired tests on placed (exact McNemar p, MuJoCo / Isaac Sim):
 
 The two simulators agree well on which policies and conditions do better. Across the 66 policy-by-condition cells, placed rates correlate at r = 0.92 and differ by 9 points on average, MuJoCo usually higher. Paired episodes agree 75% of the time (kappa 0.50).
 
+### Top three policies: A, E30 and MF30
+
+These are the three best policies on the final scenes. MF30 was run in MuJoCo only.
+
+Placed, % of 100 episodes per condition (both tables), with 95% CI:
+
+| Condition | A, MuJoCo | E30, MuJoCo | MF30, MuJoCo | A, Isaac Sim | E30, Isaac Sim |
+|---|---|---|---|---|---|
+| P1 | 86 [78–91] | 78 [69–85] | 85 [77–91] | 90 [83–94] | 78 [69–85] |
+| P2 (far apple) | 60 [50–69] | 43 [34–53] | 37 [28–47] | 50 [40–60] | 44 [35–54] |
+| H (held-out) | 62 [52–71] | 71 [61–79] | 66 [56–75] | 51 [41–61] | 54 [44–63] |
+| All 300 | 69 [64–74] | 64 [58–69] | 63 [57–68] | 64 [58–69] | 59 [53–64] |
+
+By table, placed % of 50, MuJoCo (Isaac Sim):
+
+| | A | E30 | MF30 |
+|---|---|---|---|
+| Rectangular desk, P1 | 94 (94) | 86 (86) | 90 |
+| Rectangular desk, P2 | 74 (46) | 44 (46) | 42 |
+| Rectangular desk, H | 64 (50) | 72 (46) | 68 |
+| Round table, P1 | 78 (86) | 70 (70) | 80 |
+| Round table, P2 | 46 (54) | 42 (42) | 32 |
+| Round table, H | 60 (52) | 70 (62) | 64 |
+
+Paired tests on placed (exact McNemar p). In brackets: episodes placed only by the first policy / only by the second.
+
+| Comparison | Simulator | All 300 | P1 | P2 | H |
+|---|---|---|---|---|---|
+| A vs E30 | MuJoCo | 0.12 (55 / 39) | 0.096 | 0.0095 | 0.19 |
+| A vs E30 | Isaac Sim | 0.17 (60 / 45) | 0.017 | 0.45 | 0.75 |
+| A vs MF30 | MuJoCo | 0.047 (56 / 36) | 1.0 | 0.0003 | 0.62 |
+| E30 vs MF30 | MuJoCo | 0.72 (37 / 33) | 0.17 | 0.33 | 0.42 |
+
+On strict, no pair differs (p ≥ 0.12).
+
+Other metrics, MuJoCo (Isaac Sim):
+
+| | A | E30 | MF30 |
+|---|---|---|---|
+| Strict, % of 300 | 22 (22) | 21 (18) | 20 |
+| Strict, % of placed | 31 (35) | 33 (31) | 31 |
+| End distance when placed, median | 4.3 (4.4) cm | 4.3 (4.9) cm | 4.2 cm |
+| Lifted, % | 76 (68) | 71 (64) | 68 |
+| Knocked off the table, % | 18 (20) | 14 (17) | 19 |
+
+Failures, episodes of 300, MuJoCo (Isaac Sim):
+
+| Outcome | A | E30 | MF30 |
+|---|---|---|---|
+| Knocked away before the grasp | 47 (55) | 42 (46) | 57 |
+| No grip | 21 (36) | 45 (59) | 40 |
+| Dropped in transit | 13 (7) | 16 (8) | 7 |
+| Other | 9 (12) | 3 (5) | 7 |
+
+The three policies often fail on different episodes. Pairs agree on 69–77% of episodes in MuJoCo (kappa 0.30–0.50). There, at least one of the three placed 260 of 300 episodes and all three placed 132. None of them placed 40 episodes: 24 at P2, 12 at H and 4 at P1.
+
+Findings:
+
+- A's lead comes from the photo layouts. In MuJoCo it places 60% at P2 against 43% for E30 and 37% for MF30. Most of that gap is on the rectangular desk (74% against 44% and 42%). In Isaac Sim, A places 90% at P1 against 78% for E30.
+- At held-out random layouts, E30 and MF30 place 3–9 points more than A, which is not significant. This is the only condition where the policies trained on the full ranges lead. H spans all table heights, while A was trained near the measured height only.
+- Once they place the apple, the three are equally precise. The median end distance is 4.2–4.9 cm, and about a third of placements are strict.
+- E30 and MF30 lose more episodes to no grip: 40–45 against A's 21 in MuJoCo, and 59 against 36 for E30 in Isaac Sim.
+- MF30's extra far-apple data did not help on the far-apple layout. It places 37% there, the lowest of the three.
+- The table above has 16 tests. After a Bonferroni correction (p < 0.003), only A vs MF30 at P2 holds. The other p values below 0.05 are weak evidence on their own.
+
+Policies A, E30 and MF30 on the far-apple layout in MuJoCo, the same three episodes per table:
+
+![Top three, MuJoCo](docs/eval_top3_p2_mujoco.gif)
+
 ### Policy A by condition
 
 Placed, MuJoCo / Isaac Sim, % of 50:
@@ -228,7 +298,7 @@ Two timing settings were compared on 150 paired episodes per simulator (25 per c
 
 ## Conclusions
 
-1. Policy A, checkpoint 10,000, is the one to use.
+1. Policy A, checkpoint 10,000, is the one to use. It beats E30 and MF30 on the photo layouts. If real layouts vary as widely as the held-out ones, E30 is the alternative to test, since these results do not separate it from A there.
 2. Success depends most on where the objects are. A places 78–94% on the photo-1 layouts, 46–74% with the far apple and 50–64% at random held-out positions. P2 sits near the edge of SONIC's reach.
 3. Most failures happen at the approach and grasp. Placing is reliable once the apple is grasped, but strict centring (≤ 3.27 cm) is about 22%, which reflects SONIC's 3–4 cm wrist error.
 4. At 546 episodes, wider variation did not help on these tests. About six times more data (D vs E) made no difference, and neither did far-apple data (M30 vs MF30). Longer training helped E in Isaac Sim but did not beat A.
