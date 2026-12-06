@@ -1,0 +1,176 @@
+policy,scenes,timing,engine,condition,n,placed_pct,placed_ci95,strict_pct,lifted_pct,knocked_off_pct
+A,earlier plate colour,default,isaac,all,300,63,57-68,18,69,20
+A,earlier plate colour,default,isaac,rect_h,50,48,35-61,6,56,42
+A,earlier plate colour,default,isaac,rect_p1,50,90,79-96,20,94,4
+A,earlier plate colour,default,isaac,rect_p2,50,54,40-67,0,62,10
+A,earlier plate colour,default,isaac,round_h,50,56,42-69,18,64,30
+A,earlier plate colour,default,isaac,round_p1,50,86,74-93,46,90,10
+A,earlier plate colour,default,isaac,round_p2,50,44,31-58,20,48,24
+A,earlier plate colour,default,mujoco,all,300,64,59-70,23,71,19
+A,earlier plate colour,default,mujoco,rect_h,50,58,44-71,20,62,24
+A,earlier plate colour,default,mujoco,rect_p1,50,92,81-97,38,92,4
+A,earlier plate colour,default,mujoco,rect_p2,50,68,54-79,12,76,4
+A,earlier plate colour,default,mujoco,round_h,50,58,44-71,16,60,30
+A,earlier plate colour,default,mujoco,round_p1,50,76,63-86,44,80,16
+A,earlier plate colour,default,mujoco,round_p2,50,34,22-48,10,56,38
+A,final,default,isaac,all,300,64,58-69,22,68,20
+A,final,default,isaac,rect_h,50,50,37-63,12,54,32
+A,final,default,isaac,rect_p1,50,94,84-98,22,94,6
+A,final,default,isaac,rect_p2,50,46,33-60,0,54,14
+A,final,default,isaac,round_h,50,52,39-65,26,58,38
+A,final,default,isaac,round_p1,50,86,74-93,52,90,10
+A,final,default,isaac,round_p2,50,54,40-67,22,60,20
+A,final,default,mujoco,all,300,69,64-74,22,76,18
+A,final,default,mujoco,rect_h,50,64,50-76,16,62,26
+A,final,default,mujoco,rect_p1,50,94,84-98,36,98,2
+A,final,default,mujoco,rect_p2,50,74,60-84,6,84,6
+A,final,default,mujoco,round_h,50,60,46-72,24,66,28
+A,final,default,mujoco,round_p1,50,78,65-87,40,80,16
+A,final,default,mujoco,round_p2,50,46,33-60,8,66,32
+A,final,lab-like,isaac,all,150,60,52-67,23,69,21
+A,final,lab-like,isaac,rect_h,25,36,20-55,12,48,44
+A,final,lab-like,isaac,rect_p1,25,100,87-100,40,100,0
+A,final,lab-like,isaac,rect_p2,25,60,41-77,0,68,16
+A,final,lab-like,isaac,round_h,25,40,23-59,16,68,20
+A,final,lab-like,isaac,round_p1,25,84,65-94,52,88,16
+A,final,lab-like,isaac,round_p2,25,40,23-59,20,40,32
+A,final,lab-like,mujoco,all,150,65,57-72,24,71,16
+A,final,lab-like,mujoco,rect_h,25,56,37-73,32,60,20
+A,final,lab-like,mujoco,rect_p1,25,88,70-96,40,96,4
+A,final,lab-like,mujoco,rect_p2,25,60,41-77,4,68,16
+A,final,lab-like,mujoco,round_h,25,60,41-77,28,64,20
+A,final,lab-like,mujoco,round_p1,25,88,70-96,16,92,8
+A,final,lab-like,mujoco,round_p2,25,36,20-55,24,48,28
+B,earlier plate colour,default,isaac,all,300,58,53-64,19,70,22
+B,earlier plate colour,default,isaac,rect_h,50,46,33-60,10,52,46
+B,earlier plate colour,default,isaac,rect_p1,50,68,54-79,16,84,10
+B,earlier plate colour,default,isaac,rect_p2,50,44,31-58,4,60,22
+B,earlier plate colour,default,isaac,round_h,50,52,39-65,18,72,28
+B,earlier plate colour,default,isaac,round_p1,50,76,63-86,38,80,14
+B,earlier plate colour,default,isaac,round_p2,50,64,50-76,28,70,12
+B,earlier plate colour,default,mujoco,all,300,51,46-57,14,59,23
+B,earlier plate colour,default,mujoco,rect_h,50,52,39-65,20,60,36
+B,earlier plate colour,default,mujoco,rect_p1,50,74,60-84,10,82,12
+B,earlier plate colour,default,mujoco,rect_p2,50,42,29-56,10,48,16
+B,earlier plate colour,default,mujoco,round_h,50,54,40-67,24,66,26
+B,earlier plate colour,default,mujoco,round_p1,50,64,50-76,16,66,12
+B,earlier plate colour,default,mujoco,round_p2,50,22,13-35,6,32,38
+C,earlier plate colour,default,isaac,all,300,44,38-50,15,49,17
+C,earlier plate colour,default,isaac,rect_h,50,38,26-52,10,42,36
+C,earlier plate colour,default,isaac,rect_p1,50,84,71-92,20,88,6
+C,earlier plate colour,default,isaac,rect_p2,50,10,4-21,0,10,8
+C,earlier plate colour,default,isaac,round_h,50,40,28-54,16,50,32
+C,earlier plate colour,default,isaac,round_p1,50,80,67-89,42,88,4
+C,earlier plate colour,default,isaac,round_p2,50,12,6-24,2,18,14
+C,earlier plate colour,default,mujoco,all,300,53,47-58,16,57,15
+C,earlier plate colour,default,mujoco,rect_h,50,58,44-71,20,58,16
+C,earlier plate colour,default,mujoco,rect_p1,50,84,71-92,26,90,2
+C,earlier plate colour,default,mujoco,rect_p2,50,24,14-37,4,26,6
+C,earlier plate colour,default,mujoco,round_h,50,54,40-67,22,58,26
+C,earlier plate colour,default,mujoco,round_p1,50,78,65-87,26,86,14
+C,earlier plate colour,default,mujoco,round_p2,50,18,10-31,0,24,24
+D,earlier plate colour,default,isaac,all,300,44,38-49,13,48,21
+D,earlier plate colour,default,isaac,rect_h,50,34,22-48,4,40,38
+D,earlier plate colour,default,isaac,rect_p1,50,86,74-93,22,92,4
+D,earlier plate colour,default,isaac,rect_p2,50,10,4-21,0,14,18
+D,earlier plate colour,default,isaac,round_h,50,40,28-54,12,46,48
+D,earlier plate colour,default,isaac,round_p1,50,82,69-90,42,86,4
+D,earlier plate colour,default,isaac,round_p2,50,10,4-21,0,12,12
+D,earlier plate colour,default,mujoco,all,300,58,53-64,18,65,13
+D,earlier plate colour,default,mujoco,rect_h,50,54,40-67,24,56,18
+D,earlier plate colour,default,mujoco,rect_p1,50,92,81-97,40,94,2
+D,earlier plate colour,default,mujoco,rect_p2,50,28,17-42,4,34,6
+D,earlier plate colour,default,mujoco,round_h,50,58,44-71,18,68,14
+D,earlier plate colour,default,mujoco,round_p1,50,94,84-98,20,96,2
+D,earlier plate colour,default,mujoco,round_p2,50,24,14-37,2,40,34
+E,earlier plate colour,default,isaac,all,300,44,38-49,15,51,18
+E,earlier plate colour,default,isaac,rect_h,50,42,29-56,4,54,34
+E,earlier plate colour,default,isaac,rect_p1,50,80,67-89,20,86,8
+E,earlier plate colour,default,isaac,rect_p2,50,12,6-24,0,16,16
+E,earlier plate colour,default,isaac,round_h,50,38,26-52,14,52,36
+E,earlier plate colour,default,isaac,round_p1,50,64,50-76,40,74,4
+E,earlier plate colour,default,isaac,round_p2,50,26,16-40,10,26,10
+E,earlier plate colour,default,mujoco,all,300,61,55-66,16,66,17
+E,earlier plate colour,default,mujoco,rect_h,50,64,50-76,20,72,18
+E,earlier plate colour,default,mujoco,rect_p1,50,90,79-96,32,92,4
+E,earlier plate colour,default,mujoco,rect_p2,50,42,29-56,4,46,16
+E,earlier plate colour,default,mujoco,round_h,50,64,50-76,18,74,14
+E,earlier plate colour,default,mujoco,round_p1,50,70,56-81,12,74,8
+E,earlier plate colour,default,mujoco,round_p2,50,34,22-48,10,38,42
+E,final,default,isaac,all,300,46,40-52,13,56,18
+E,final,default,isaac,rect_h,50,44,31-58,6,56,26
+E,final,default,isaac,rect_p1,50,76,63-86,30,92,2
+E,final,default,isaac,rect_p2,50,18,10-31,2,24,12
+E,final,default,isaac,round_h,50,46,33-60,4,54,42
+E,final,default,isaac,round_p1,50,68,54-79,26,78,6
+E,final,default,isaac,round_p2,50,24,14-37,10,30,18
+E,final,default,mujoco,all,300,61,55-66,15,69,13
+E,final,default,mujoco,rect_h,50,68,54-79,16,74,16
+E,final,default,mujoco,rect_p1,50,92,81-97,26,94,0
+E,final,default,mujoco,rect_p2,50,40,28-54,10,52,10
+E,final,default,mujoco,round_h,50,66,52-78,18,68,14
+E,final,default,mujoco,round_p1,50,70,56-81,10,86,2
+E,final,default,mujoco,round_p2,50,28,17-42,8,40,38
+E30,final,default,isaac,all,300,59,53-64,18,64,17
+E30,final,default,isaac,rect_h,50,46,33-60,6,54,36
+E30,final,default,isaac,rect_p1,50,86,74-93,22,88,4
+E30,final,default,isaac,rect_p2,50,46,33-60,0,54,10
+E30,final,default,isaac,round_h,50,62,48-74,24,66,28
+E30,final,default,isaac,round_p1,50,70,56-81,52,78,6
+E30,final,default,isaac,round_p2,50,42,29-56,4,44,16
+E30,final,default,mujoco,all,300,64,58-69,21,71,14
+E30,final,default,mujoco,rect_h,50,72,58-83,22,72,10
+E30,final,default,mujoco,rect_p1,50,86,74-93,30,90,4
+E30,final,default,mujoco,rect_p2,50,44,31-58,10,52,12
+E30,final,default,mujoco,round_h,50,70,56-81,30,76,20
+E30,final,default,mujoco,round_p1,50,70,56-81,30,76,16
+E30,final,default,mujoco,round_p2,50,42,29-56,4,60,22
+M30,final,default,isaac,all,300,52,46-57,19,57,22
+M30,final,default,isaac,rect_h,50,40,28-54,10,48,40
+M30,final,default,isaac,rect_p1,50,84,71-92,30,92,6
+M30,final,default,isaac,rect_p2,50,22,13-35,0,26,26
+M30,final,default,isaac,round_h,50,52,39-65,20,56,32
+M30,final,default,isaac,round_p1,50,82,69-90,46,86,6
+M30,final,default,isaac,round_p2,50,30,19-44,10,36,20
+M30,final,default,mujoco,all,300,59,54-65,19,65,17
+M30,final,default,mujoco,rect_h,50,52,39-65,18,56,26
+M30,final,default,mujoco,rect_p1,50,86,74-93,30,92,4
+M30,final,default,mujoco,rect_p2,50,36,24-50,12,42,16
+M30,final,default,mujoco,round_h,50,62,48-74,22,68,18
+M30,final,default,mujoco,round_p1,50,82,69-90,30,84,12
+M30,final,default,mujoco,round_p2,50,38,26-52,4,46,26
+MF30,final,default,mujoco,all,300,63,57-68,20,68,19
+MF30,final,default,mujoco,rect_h,50,68,54-79,18,68,18
+MF30,final,default,mujoco,rect_p1,50,90,79-96,32,92,2
+MF30,final,default,mujoco,rect_p2,50,42,29-56,8,46,28
+MF30,final,default,mujoco,round_h,50,64,50-76,26,72,24
+MF30,final,default,mujoco,round_p1,50,80,67-89,24,86,6
+MF30,final,default,mujoco,round_p2,50,32,21-46,10,42,36
+Robust-10k,earlier table and plate colour,default,isaac,all,300,1,1-3,0,15,27
+Robust-10k,earlier table and plate colour,default,isaac,rect_h,50,6,2-16,0,20,38
+Robust-10k,earlier table and plate colour,default,isaac,rect_p1,50,0,0-7,0,16,46
+Robust-10k,earlier table and plate colour,default,isaac,rect_p2,50,0,0-7,0,0,0
+Robust-10k,earlier table and plate colour,default,isaac,round_h,50,2,0-10,0,10,34
+Robust-10k,earlier table and plate colour,default,isaac,round_p1,50,0,0-7,0,42,42
+Robust-10k,earlier table and plate colour,default,isaac,round_p2,50,0,0-7,0,0,0
+Robust-10k,earlier table and plate colour,default,mujoco,all,300,0,0-2,0,22,13
+Robust-10k,earlier table and plate colour,default,mujoco,rect_h,50,0,0-7,0,14,22
+Robust-10k,earlier table and plate colour,default,mujoco,rect_p1,50,0,0-7,0,36,20
+Robust-10k,earlier table and plate colour,default,mujoco,rect_p2,50,0,0-7,0,0,0
+Robust-10k,earlier table and plate colour,default,mujoco,round_h,50,2,0-10,0,10,18
+Robust-10k,earlier table and plate colour,default,mujoco,round_p1,50,0,0-7,0,70,20
+Robust-10k,earlier table and plate colour,default,mujoco,round_p2,50,0,0-7,0,0,0
+Start-20k,earlier table and plate colour,default,isaac,all,300,1,1-3,0,6,39
+Start-20k,earlier table and plate colour,default,isaac,rect_h,50,8,3-19,2,24,26
+Start-20k,earlier table and plate colour,default,isaac,rect_p1,50,0,0-7,0,0,98
+Start-20k,earlier table and plate colour,default,isaac,rect_p2,50,0,0-7,0,0,0
+Start-20k,earlier table and plate colour,default,isaac,round_h,50,0,0-7,0,2,26
+Start-20k,earlier table and plate colour,default,isaac,round_p1,50,0,0-7,0,10,82
+Start-20k,earlier table and plate colour,default,isaac,round_p2,50,0,0-7,0,0,0
+Start-20k,earlier table and plate colour,default,mujoco,all,300,1,0-3,0,10,28
+Start-20k,earlier table and plate colour,default,mujoco,rect_h,50,2,0-10,0,12,26
+Start-20k,earlier table and plate colour,default,mujoco,rect_p1,50,2,0-10,0,2,68
+Start-20k,earlier table and plate colour,default,mujoco,rect_p2,50,0,0-7,0,0,0
+Start-20k,earlier table and plate colour,default,mujoco,round_h,50,0,0-7,0,12,12
+Start-20k,earlier table and plate colour,default,mujoco,round_p1,50,2,0-10,0,32,62
+Start-20k,earlier table and plate colour,default,mujoco,round_p2,50,0,0-7,0,0,0
