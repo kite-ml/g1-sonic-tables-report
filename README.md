@@ -15,6 +15,38 @@ December 2026. Simulation only: none of these policies has been run on the real 
 - Once the apple is placed, it ends a median 4.3 cm from the plate centre. Only 22% of episodes end within 3.27 cm of the centre (the strict rule).
 - Running A with inference timing close to the robot's (170 ms latency, a request every 7 steps) did not change the results.
 
+## Downloads
+
+Datasets, LeRobot v2.1 with GR00T `UNITREE_G1_SONIC` labels:
+
+| Dataset | Episodes | Content |
+|---|---|---|
+| [kiteml/g1-sonic-tables-apple](https://huggingface.co/datasets/kiteml/g1-sonic-tables-apple) | 3,104 | both tables, the full ranges (this report) |
+| [kiteml/g1-sonic-tables-apple-far](https://huggingface.co/datasets/kiteml/g1-sonic-tables-apple-far) | 696 | apple farther away, around the photo-2 layout (this report) |
+| Eight earlier office-desk datasets | 160–165 each | one variation each, described in [kite-ml/g1-sonic-desk-datasets](https://github.com/kite-ml/g1-sonic-desk-datasets) |
+
+The eight desk datasets: [baseline](https://huggingface.co/datasets/kiteml/g1-sonic-desk-apple-baseline), [evening](https://huggingface.co/datasets/kiteml/g1-sonic-desk-apple-evening), [fluorescent](https://huggingface.co/datasets/kiteml/g1-sonic-desk-apple-fluorescent), [window](https://huggingface.co/datasets/kiteml/g1-sonic-desk-apple-window), [positions](https://huggingface.co/datasets/kiteml/g1-sonic-desk-apple-positions), [rearranged](https://huggingface.co/datasets/kiteml/g1-sonic-desk-apple-rearranged), [tools](https://huggingface.co/datasets/kiteml/g1-sonic-desk-apple-tools), [types](https://huggingface.co/datasets/kiteml/g1-sonic-desk-apple-types).
+
+Checkpoints, GR00T N1.7:
+
+| Policy | Checkpoint | Placed, MuJoCo / Isaac Sim |
+|---|---|---|
+| A | [kiteml/g1-sonic-tables-policy-a](https://huggingface.co/kiteml/g1-sonic-tables-policy-a) | 69% / 64% |
+| E30 | [kiteml/g1-sonic-tables-policy-e30](https://huggingface.co/kiteml/g1-sonic-tables-policy-e30) | 64% / 59% |
+| Start-20k | [kiteml/gr00t-n1.7-g1-sonic-desk-apple](https://huggingface.co/kiteml/gr00t-n1.7-g1-sonic-desk-apple) | 1% / 1% (trained on the earlier desk) |
+
+Load a checkpoint with [Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T) at commit `7b304f9`:
+
+```python
+from huggingface_hub import snapshot_download
+from gr00t.policy.gr00t_policy import Gr00tPolicy
+
+path = snapshot_download("kiteml/g1-sonic-tables-policy-a")
+policy = Gr00tPolicy(embodiment_tag="UNITREE_G1_SONIC", model_path=path, device="cuda")
+```
+
+The other policies' checkpoints are not published.
+
 ## Setup
 
 | | |
@@ -95,7 +127,7 @@ All new policies start from Start-20k and use batch 16 and one shared normalizat
 | M30 | as E30, with 60% of each batch from measured-height episodes | 3,104 | 30,000 |
 | MF30 | as M30, with the far-apple set inside the 60% share | 3,104 + 693 | 30,000 |
 
-A–D use the same number of episodes, half per table, so they differ only in variation. MF30 leaves out 3 far-apple episodes whose motion tokens fall one quantization step outside the shared statistics. The checkpoints are not in this repository.
+A–D use the same number of episodes, half per table, so they differ only in variation. MF30 leaves out 3 far-apple episodes whose motion tokens fall one quantization step outside the shared statistics. Checkpoints for A, E30 and Start-20k are linked under Downloads.
 
 ## Evaluation
 
