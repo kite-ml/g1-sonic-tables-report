@@ -1,6 +1,6 @@
 # G1 SONIC apple-to-plate on two tables: datasets, policies and simulation results
 
-December 2026. Simulation only: none of these policies has been run on the real robot yet.
+December 2026. Simulation only: the results here come from simulation. Policy A has since been tried on the real robot; those tries aren't part of this report.
 
 ## Summary
 
@@ -58,7 +58,7 @@ The other policies' checkpoints are not published.
 | Task | "Pick up the apple from the table and place it onto the plate next to it." |
 | Tables | rectangular desk 1.525 x 0.760 m, top 0.720 m; round table 0.914 m across, top 0.734 m |
 | Plate | 27.94 cm diameter, taupe |
-| Simulators | MuJoCo (bit-exact from run to run) and Isaac Sim 6.2 (not bit-exact) |
+| Simulators | MuJoCo and Isaac Sim 6.2. Neither is always exact from run to run; see Limitations |
 | Coordinates | metres in the robot's start pelvis frame: x ahead, y left. After SONIC's start settle, the pelvis is about 2 cm farther back. |
 
 The two table scenes in different lighting, clutter, apples and random layouts:
@@ -116,7 +116,7 @@ All new policies start from Start-20k and use batch 16 and one shared normalizat
 
 | Policy | Training data | Episodes | Steps |
 |---|---|---|---|
-| Start-20k | earlier office-desk datasets (desk top 0.80 m); the checkpoint tried on the real robot | – | 20,000 |
+| Start-20k | earlier office-desk datasets (desk top 0.80 m); also tried on the real robot | – | 20,000 |
 | Robust-10k | earlier office-desk robustness fine-tune | – | 10,000 |
 | A | measured table height ±1.5 cm; baseline and fluorescent light | 546 | 10,000 |
 | B | measured height; all five lights | 546 | 10,000 |
@@ -143,9 +143,10 @@ Near edge in P1 and P2: desk 0.154 m, round table 0.245 m.
 
 Metrics:
 
-- Placed: the apple rests on the plate at the end of the 12 s episode.
+- Placed: at the end of the 12 s episode the apple rests on the plate, out of the hand, with its centre within 9.77 cm of the plate's centre. The plate's radius is 14 cm, so an apple can rest on the plate and not count. Judged from the end distance, that is 1–7% of each policy's episodes. Counting them would not change which policy places most.
 - Strict: placed within 3.27 cm of the plate centre.
-- Also counted: lifted, knocked off the table, and re-touch (the hand touches the apple again after placing).
+- Also counted: lifted, knocked away (pushed 5 cm or more without being lifted, or off the table), and re-touch (the hand touches the apple again after placing).
+- In the failure tables, "dropped in transit" means let go more than 10 cm from the plate's centre. Some of those apples still rest on the plate. "Success" means within the 9.77 cm limit for 0.5 s at any time, so it can differ slightly from placed.
 
 Runtime: a chunk is requested every 0.3 s (15 steps), with A100-measured latency of about 205 ms.
 
@@ -240,7 +241,9 @@ Other metrics, MuJoCo (Isaac Sim):
 | Strict, % of placed | 31 (35) | 33 (31) | 31 (36) |
 | End distance when placed, median | 4.3 (4.4) cm | 4.3 (4.9) cm | 4.2 (4.0) cm |
 | Lifted, % | 76 (68) | 71 (64) | 68 (65) |
-| Knocked off the table, % | 18 (20) | 14 (17) | 19 (18) |
+| Knocked away, % | 18 (20) | 14 (17) | 19 (18) |
+
+Few apples leave the table: 9 of the 318 counted as knocked away for these three policies.
 
 Failures, episodes of 300, MuJoCo (Isaac Sim):
 
@@ -288,7 +291,7 @@ Placed, MuJoCo / Isaac Sim, % of 50:
 | Placed | 69 / 64 |
 | Strict (≤ 3.27 cm) | 22 / 22 |
 | Lifted | 76 / 68 |
-| Knocked off the table | 18 / 20 |
+| Knocked away | 18 / 20 |
 | Re-touch after placing | 3 / 1 |
 
 Outcomes, episodes of 300:
@@ -348,9 +351,9 @@ Two timing settings were compared on 150 paired episodes per simulator (25 per c
 
 ## Limitations
 
-- Simulation only. These policies have no real-robot results yet. The earlier real test (Start-20k, 0 of 2) agrees with that checkpoint's 0–2% here.
+- Simulation only. Policy A has since been tried on the real robot, but those tries aren't part of this report. The earlier real test (Start-20k, 0 of 2) agrees with that checkpoint's 0–2% here.
 - Each simulator uses a single light, so the benefit of light variation is not measured.
-- Isaac Sim is not bit-exact, so part of any Isaac difference is run-to-run noise.
+- Part of any difference can be run-to-run noise. Isaac Sim is not exact from run to run. We also repeated three photo-2 episodes per table in MuJoCo for A, E, E30, M30 and MF30. The round-table repeats matched to 0.1 mm. The rectangular ones didn't, and 1 of those 15 episodes, placed in the published run, was a miss in the repeat.
 - The lab-like timing runs at 5.6 Hz, not the robot's pipelined loop of about 7.5 Hz.
 - B–D and the earlier checkpoints were scored in earlier scene versions; see the footnotes.
 - Known differences between the scenes and the lab:
